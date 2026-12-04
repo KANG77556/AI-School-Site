@@ -1,7 +1,7 @@
 {
   "format": "ai-school-public-v1",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "lessons": 171,
   "prompts": 60,
-  "sha256": "56d6616fb955ee20135728f22a7e1f9caae2fea7328f2d913b07d6f50ac25563"
+  "sha256": "365f714184b4a550ccd2cf01dd5b5bcd274bb94bb1bfb390ff798271a1e0c456"
 }
