@@ -1,0 +1,47 @@
+name: Publish AI School
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify and stage only approved public files
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib, shutil
+          root = pathlib.Path(".")
+          m = json.loads((root/"version.json").read_text(encoding="utf-8"))
+          body = (root/"index.html").read_bytes()
+          assert m["format"] == "ai-school-public-v1"
+          assert hashlib.sha256(body).hexdigest() == m["sha256"]
+          assert b'href="admin.html"' not in body
+          dest = root / "_site"
+          dest.mkdir(exist_ok=False)
+          for name in ("index.html","version.json",".nojekyll"):
+              assert (root/name).is_file() and not (root/name).is_symlink()
+              shutil.copyfile(root/name,dest/name)
+          PY
+      - uses: actions/configure-pages@v6.0.0
+      - uses: actions/upload-pages-artifact@v5.0.0
+        with:
+          path: _site
+      - name: Deploy verified website
+        id: deployment
+        uses: actions/deploy-pages@v5.0.1
