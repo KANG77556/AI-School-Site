@@ -1,3 +1,3 @@
 # AI School public website
 
-Generated educational site only. The source repository and local content editor remain separate. GitHub Pages deploys the three approved public files from the main branch.
+The newly rebuilt mobile learning site. Only the generated index.html, version.json and .nojekyll are published by GitHub Pages. Source files and previous versions are retained separately.
