@@ -1,11 +1,13 @@
 {
   "format": "ai-school-public-v1",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "lessons": 48,
   "labs": 4,
   "projects": 6,
+  "resources": 8,
+  "handbooks": 48,
   "project_minutes": 320,
-  "captures": 15,
+  "captures": 18,
   "course_minutes": 1275,
-  "sha256": "35d9436bf9c105f8935bd3d2f36b0e6ce4a09282eaeae98ab94e7d3bb0f869e5"
+  "sha256": "ce52c570f9b8d06cb58398f7bf0818be642a4f85348afebbe32a8b3279175347"
 }
